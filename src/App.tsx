@@ -125,20 +125,20 @@ export default function App() {
 
   return (
     <div class="font-mono bg-canvas text-ink min-h-screen leading-relaxed flex flex-col">
-      <header class="bg-panel py-4 border-b border-line">
-        <div class="max-w-page mx-auto px-8 flex items-center justify-between gap-8 relative flex-wrap max-lg:px-6 max-lg:gap-4 max-md:px-4 max-md:gap-3 max-sm:flex-col max-sm:items-stretch max-sm:gap-4">
-          <div class="flex items-center gap-3 max-sm:justify-center">
+      <header class="bg-panel py-3 sm:py-4 border-b border-line">
+        <div class="max-w-page mx-auto px-8 grid grid-cols-1 justify-items-center items-center gap-3 sm:grid-cols-[auto_1fr] sm:gap-4 wide:grid-cols-[1fr_auto_1fr] wide:gap-6 max-lg:px-6 max-md:px-4">
+          <div class="flex items-center gap-3 justify-self-center sm:justify-self-start">
             <img
               src={`${import.meta.env["BASE_URL"]}favicon.svg`}
               alt="Chromatic"
-              class="w-8 h-8"
+              class="w-8 h-8 flex-shrink-0"
             />
-            <h1 class="text-xl font-semibold bg-gradient-to-r from-accent via-violet via-danger via-success to-accent bg-[length:200%_100%] bg-clip-text text-transparent animate-chromatic-shift tracking-wide">
+            <h1 class="text-xl font-semibold bg-gradient-to-r from-accent via-violet via-danger via-success to-accent bg-[length:200%_100%] bg-clip-text text-transparent animate-chromatic-shift tracking-wide whitespace-nowrap">
               Chromatic
             </h1>
           </div>
           <div
-            class="inline-flex absolute left-1/2 -translate-x-1/2 bg-canvas border border-line rounded-md p-1 gap-0 flex-wrap justify-center overflow-hidden shadow-tab max-lg:order-3 max-lg:w-auto max-lg:max-w-full max-lg:relative max-lg:left-auto max-lg:translate-x-0 max-lg:mt-2 max-lg:mx-auto max-sm:order-2 max-sm:w-auto max-sm:max-w-full max-sm:relative max-sm:left-auto max-sm:translate-x-0 max-sm:mx-auto"
+            class="inline-flex relative items-center justify-center bg-canvas border border-line rounded-md p-1 gap-0 max-w-full shadow-tab justify-self-center sm:justify-self-end wide:justify-self-center"
             data-active={activeTab()}
             ref={tabGroupRef}
             style={{
@@ -156,7 +156,7 @@ export default function App() {
             <button
               ref={previewTabRef}
               class={[
-                "tab-button",
+                "tab-button max-sm:px-3",
                 {
                   "text-accent text-shadow-glow": activeTab() === "preview",
                   "text-muted hover:text-ink": activeTab() !== "preview",
@@ -169,7 +169,7 @@ export default function App() {
             <button
               ref={exportTabRef}
               class={[
-                "tab-button",
+                "tab-button max-sm:px-3",
                 {
                   "text-accent text-shadow-glow": activeTab() === "export",
                   "text-muted hover:text-ink": activeTab() !== "export",
@@ -180,7 +180,7 @@ export default function App() {
               Export
             </button>
           </div>
-          <div class="flex gap-4 items-center max-sm:order-3 max-sm:w-full max-sm:justify-center">
+          <div class="flex flex-wrap gap-2 sm:gap-4 items-center justify-center w-full justify-self-center sm:col-span-2 wide:col-span-1 wide:w-auto wide:justify-self-end">
             <PresetSelector onSelect={setScheme} />
             <Button onClick={handleImageExtractClick} disabled={imageExtracting()}>
               {imageExtracting() ? "Extracting..." : "Extract from Image"}
@@ -216,7 +216,7 @@ export default function App() {
         </div>
       </main>
       {error() && (
-        <div class="fixed top-24 right-4 z-[2000] max-w-xs animate-slide-up">
+        <div class="fixed top-24 left-4 right-4 z-[2000] animate-slide-up sm:left-auto sm:right-4 sm:max-w-xs">
           <div class="bg-surface border border-danger rounded-lg px-4 py-3 text-danger text-sm shadow-danger">
             {error()!}
           </div>

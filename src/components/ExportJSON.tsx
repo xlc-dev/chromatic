@@ -68,12 +68,14 @@ export default function ExportJSON(props: ExportJSONProps) {
           </a>
           .
         </p>
-        <div class="bg-canvas border border-line rounded px-5 py-5 flex items-center justify-between gap-4">
-          <code class="text-accent font-mono text-sm flex-1">chromatic colorscheme.json --all</code>
+        <div class="bg-canvas border border-line rounded px-4 py-4 sm:px-5 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <code class="text-accent font-mono text-sm flex-1 min-w-0 break-all sm:break-normal">
+            chromatic colorscheme.json --all
+          </code>
           <Button
             onClick={handleCopyCommand}
             variant={copiedCommand() ? "success" : "default"}
-            class="px-3 font-mono"
+            class="w-full sm:w-auto flex-shrink-0 px-3 font-mono"
           >
             {copiedCommand() ? "Copied!" : "Copy"}
           </Button>

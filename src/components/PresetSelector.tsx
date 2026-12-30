@@ -51,13 +51,19 @@ export default function PresetSelector(props: PresetSelectorProps) {
             class="bg-panel rounded-lg border border-line max-w-modal w-[90%] max-h-[90vh] flex flex-col shadow-popover animate-slide-up overflow-hidden max-sm:w-[95%]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div class="flex items-center justify-between p-6 border-b border-line">
-              <h2 class="text-xl font-semibold text-ink m-0">Color Scheme Presets</h2>
-              <button class="icon-button p-0" onClick={() => setIsOpen(false)}>
+            <div class="flex items-center justify-between gap-4 p-4 sm:p-6 border-b border-line">
+              <h2 class="text-lg sm:text-xl font-semibold text-ink m-0 min-w-0">
+                Color Scheme Presets
+              </h2>
+              <button
+                class="icon-button p-0 flex-shrink-0"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close presets"
+              >
                 ×
               </button>
             </div>
-            <div class="p-6 overflow-y-auto flex-1 max-sm:p-4">
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1">
               <p class="text-muted text-sm mb-6 leading-relaxed">
                 Select a popular color scheme to get started. You can customize it after applying.
               </p>

@@ -268,13 +268,15 @@ export default function Preview(props: PreviewProps) {
           </p>
         </div>
         <div
-          class="flex items-center gap-2 flex-shrink-0 relative max-compact:w-full"
+          class="flex flex-wrap items-center gap-2 flex-shrink-0 relative max-compact:w-full"
           ref={dropdownRef}
         >
-          <label class="text-muted text-xs font-medium uppercase tracking-wide">Language:</label>
-          <div class="relative">
+          <label class="text-muted text-xs font-medium uppercase tracking-wide flex-shrink-0">
+            Language:
+          </label>
+          <div class="relative min-w-0 max-compact:flex-1">
             <button
-              class="control language-select px-3 font-mono flex items-center gap-2 justify-between cursor-pointer transition-all duration-200"
+              class="control language-select w-full px-3 font-mono flex items-center gap-2 justify-between cursor-pointer transition-all duration-200"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsDropdownOpen(!isDropdownOpen());
@@ -295,7 +297,7 @@ export default function Preview(props: PreviewProps) {
             </button>
             <Show when={isDropdownOpen()}>
               <div
-                class="absolute top-full mt-1 right-0 language-select rounded shadow-dropdown z-[100] overflow-hidden animate-dropdown-fade-in max-compact:w-full"
+                class="absolute top-full mt-1 right-0 language-select rounded shadow-dropdown z-[100] overflow-y-auto overflow-x-hidden max-h-64 animate-dropdown-fade-in max-compact:w-full"
                 style={{
                   background: props.scheme.background,
                   border: `1px solid ${props.scheme.brightBlack}`,

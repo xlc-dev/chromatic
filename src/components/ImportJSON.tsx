@@ -81,7 +81,7 @@ export default function ImportJSON(props: ImportJSONProps) {
       <div class="flex gap-4 mb-6">
         <label
           for="file-upload"
-          class="control control-shine flex flex-1 items-center justify-center bg-surface px-4 text-ink cursor-pointer font-medium text-center m-0"
+          class="control control-shine flex flex-1 items-center justify-center bg-surface px-4 py-2 text-ink cursor-pointer font-medium leading-tight text-center m-0"
         >
           Upload JSON File
           <input
@@ -104,7 +104,7 @@ export default function ImportJSON(props: ImportJSONProps) {
         </label>
         <textarea
           id="json-paste"
-          class="bg-canvas border border-line rounded px-3 py-3 text-ink font-mono text-sm resize-y min-h-30 transition-[border-color] duration-200 focus:outline-none focus:border-accent placeholder:text-line-strong"
+          class="w-full box-border bg-canvas border border-line rounded px-3 py-3 text-ink font-mono text-sm resize-y min-h-30 transition-[border-color] duration-200 focus:outline-none focus:border-accent placeholder:text-line-strong"
           placeholder='{"black": "#000000", "red": "#cd3131", ...}'
           value={jsonText()}
           onInput={(e) => handleTextChange(e.currentTarget.value)}
