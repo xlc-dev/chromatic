@@ -13,12 +13,6 @@
   <a href="#development">Development</a>
 </p>
 
-<p align="center">
-  <a href="https://xlc-dev.github.io/chromatic/">
-    <img src="public/og.png" alt="Chromatic: colorscheme generator" width="720">
-  </a>
-</p>
-
 Chromatic is a web-based colorscheme generator for your terminal, editor, window manager, and desktop. Pick colors by hand or extract them from an image, preview the result live in a simulated terminal and editor, and export a scheme that the Chromatic CLI can apply to your applications.
 
 ## Features
