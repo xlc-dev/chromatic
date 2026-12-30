@@ -124,21 +124,21 @@ export default function App() {
   };
 
   return (
-    <div class="font-mono bg-[#0d1117] text-[#c9d1d9] min-h-screen leading-relaxed flex flex-col">
-      <header class="bg-[#161b22] py-4 border-b border-[#30363d]">
-        <div class="max-w-[1600px] mx-auto px-8 flex items-center justify-between gap-8 relative flex-wrap max-[1024px]:px-6 max-[1024px]:gap-4 max-[768px]:px-4 max-[768px]:gap-3 max-[640px]:flex-col max-[640px]:items-stretch max-[640px]:gap-4">
-          <div class="flex items-center gap-3 max-[640px]:justify-center">
+    <div class="font-mono bg-canvas text-ink min-h-screen leading-relaxed flex flex-col">
+      <header class="bg-panel py-4 border-b border-line">
+        <div class="max-w-page mx-auto px-8 flex items-center justify-between gap-8 relative flex-wrap max-lg:px-6 max-lg:gap-4 max-md:px-4 max-md:gap-3 max-sm:flex-col max-sm:items-stretch max-sm:gap-4">
+          <div class="flex items-center gap-3 max-sm:justify-center">
             <img
               src={`${import.meta.env["BASE_URL"]}favicon.svg`}
               alt="Chromatic"
               class="w-8 h-8"
             />
-            <h1 class="text-xl font-semibold bg-gradient-to-r from-[#58a6ff] via-[#bc8cff] via-[#f85149] via-[#3fb950] to-[#58a6ff] bg-[length:200%_100%] bg-clip-text text-transparent animate-chromatic-shift tracking-wide">
+            <h1 class="text-xl font-semibold bg-gradient-to-r from-accent via-violet via-danger via-success to-accent bg-[length:200%_100%] bg-clip-text text-transparent animate-chromatic-shift tracking-wide">
               Chromatic
             </h1>
           </div>
           <div
-            class="inline-flex absolute left-1/2 -translate-x-1/2 bg-[#0d1117] border border-[#30363d] rounded-md p-1 gap-0 flex-wrap justify-center overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.2)] max-[1024px]:order-3 max-[1024px]:w-auto max-[1024px]:max-w-full max-[1024px]:relative max-[1024px]:left-auto max-[1024px]:translate-x-0 max-[1024px]:mt-2 max-[1024px]:mx-auto max-[640px]:order-2 max-[640px]:w-auto max-[640px]:max-w-full max-[640px]:relative max-[640px]:left-auto max-[640px]:translate-x-0 max-[640px]:mx-auto"
+            class="inline-flex absolute left-1/2 -translate-x-1/2 bg-canvas border border-line rounded-md p-1 gap-0 flex-wrap justify-center overflow-hidden shadow-tab max-lg:order-3 max-lg:w-auto max-lg:max-w-full max-lg:relative max-lg:left-auto max-lg:translate-x-0 max-lg:mt-2 max-lg:mx-auto max-sm:order-2 max-sm:w-auto max-sm:max-w-full max-sm:relative max-sm:left-auto max-sm:translate-x-0 max-sm:mx-auto"
             data-active={activeTab()}
             ref={tabGroupRef}
             style={{
@@ -147,7 +147,7 @@ export default function App() {
             }}
           >
             <div
-              class="absolute top-1 bottom-1 rounded transition-all duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] z-0 pointer-events-none bg-gradient-to-br from-[rgba(88,166,255,0.2)] to-[rgba(88,166,255,0.1)] border border-[rgba(88,166,255,0.4)] shadow-[0_0_20px_rgba(88,166,255,0.3),inset_0_1px_0_rgba(255,255,255,0.1)]"
+              class="tab-indicator"
               style={{
                 left: "var(--indicator-left, 0.25rem)",
                 width: "var(--indicator-width, 100px)",
@@ -156,11 +156,10 @@ export default function App() {
             <button
               ref={previewTabRef}
               class={[
-                "bg-transparent border-0 py-2 px-4 text-sm font-medium cursor-pointer transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] rounded relative z-[1] whitespace-nowrap flex items-center justify-center leading-none min-h-[44px] touch-manipulation",
+                "tab-button",
                 {
-                  "text-[#58a6ff] [text-shadow:0_0_8px_rgba(88,166,255,0.5)]":
-                    activeTab() === "preview",
-                  "text-[#8b949e] hover:text-[#c9d1d9]": activeTab() !== "preview",
+                  "text-accent text-shadow-glow": activeTab() === "preview",
+                  "text-muted hover:text-ink": activeTab() !== "preview",
                 },
               ]}
               onClick={() => handleTabChange("preview")}
@@ -170,11 +169,10 @@ export default function App() {
             <button
               ref={exportTabRef}
               class={[
-                "bg-transparent border-0 py-2 px-4 text-sm font-medium cursor-pointer transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] rounded relative z-[1] whitespace-nowrap flex items-center justify-center leading-none min-h-[44px] touch-manipulation",
+                "tab-button",
                 {
-                  "text-[#58a6ff] [text-shadow:0_0_8px_rgba(88,166,255,0.5)]":
-                    activeTab() === "export",
-                  "text-[#8b949e] hover:text-[#c9d1d9]": activeTab() !== "export",
+                  "text-accent text-shadow-glow": activeTab() === "export",
+                  "text-muted hover:text-ink": activeTab() !== "export",
                 },
               ]}
               onClick={() => handleTabChange("export")}
@@ -182,7 +180,7 @@ export default function App() {
               Export
             </button>
           </div>
-          <div class="flex gap-4 items-center max-[640px]:order-3 max-[640px]:w-full max-[640px]:justify-center">
+          <div class="flex gap-4 items-center max-sm:order-3 max-sm:w-full max-sm:justify-center">
             <PresetSelector onSelect={setScheme} />
             <Button onClick={handleImageExtractClick} disabled={imageExtracting()}>
               {imageExtracting() ? "Extracting..." : "Extract from Image"}
@@ -194,15 +192,15 @@ export default function App() {
               accept="image/*"
               onChange={handleImageFileSelected}
               disabled={imageExtracting()}
-              style="display: none;"
+              class="hidden"
             />
             <Button onClick={handleResetClick}>Reset to Default</Button>
           </div>
         </div>
       </header>
-      <main class="grid grid-cols-2 items-stretch gap-8 p-8 max-w-[1600px] mx-auto w-full box-border max-[1400px]:p-6 max-[1400px]:gap-6 max-[1200px]:p-5 max-[1200px]:gap-5 max-[1024px]:grid-cols-1 max-[1024px]:p-6 max-[1024px]:gap-6 max-[768px]:p-4 max-[768px]:gap-4 max-[640px]:p-3 max-[640px]:gap-3">
+      <main class="grid grid-cols-2 items-stretch gap-8 p-8 max-w-page mx-auto w-full box-border max-wide:p-6 max-wide:gap-6 max-compact:p-5 max-compact:gap-5 max-lg:grid-cols-1 max-lg:p-6 max-lg:gap-6 max-md:p-4 max-md:gap-4 max-sm:p-3 max-sm:gap-3">
         <div class="min-h-0">
-          <div class="app-panel h-full min-h-[600px] flex flex-col overflow-y-auto relative">
+          <div class="app-panel h-full flex flex-col overflow-y-auto relative">
             {activeTab() === "preview" ? (
               <ColorPicker scheme={scheme()} onColorChange={handleColorChange} />
             ) : (
@@ -219,7 +217,7 @@ export default function App() {
       </main>
       {error() && (
         <div class="fixed top-24 right-4 z-[2000] max-w-xs animate-slide-up">
-          <div class="bg-[#21262d] border border-[#f85149] rounded-lg px-4 py-3 text-[#f85149] text-sm shadow-[0_4px_12px_rgba(248,81,73,0.2)]">
+          <div class="bg-surface border border-danger rounded-lg px-4 py-3 text-danger text-sm shadow-danger">
             {error()!}
           </div>
         </div>

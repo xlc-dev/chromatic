@@ -11,17 +11,24 @@ interface ButtonProps {
 
 export default function Button(props: ButtonProps) {
   const baseClasses =
-    "control bg-[#21262d] text-[#c9d1d9] px-4 cursor-pointer font-medium transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] relative overflow-hidden before:content-[''] before:absolute before:top-0 before:left-[-100%] before:w-full before:h-full before:bg-gradient-to-r before:from-transparent before:via-[rgba(200,209,217,0.1)] before:to-transparent before:transition-[left] before:duration-500 hover:before:left-full hover:bg-[#30363d] hover:text-[#58a6ff] hover:border-[#58a6ff] hover:shadow-[0_0_15px_rgba(88,166,255,0.2)] hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60";
+    "control control-shine px-4 cursor-pointer font-medium hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60";
+
+  const defaultClasses =
+    "bg-surface text-ink hover:bg-line hover:text-accent hover:border-accent hover:shadow-glow";
 
   const successClasses =
-    "bg-[#58a6ff] text-white border-[#58a6ff] hover:bg-[#58a6ff] hover:border-[#58a6ff] hover:shadow-[0_0_20px_rgba(88,166,255,0.4),0_4px_12px_rgba(88,166,255,0.2)]";
+    "bg-accent text-white border-accent hover:bg-accent hover:border-accent hover:shadow-glow-strong";
 
   return (
     <button
       type={props.type || "button"}
       onClick={props.onClick}
       disabled={props.disabled}
-      class={[baseClasses, props.variant === "success" ? successClasses : "", props.class]}
+      class={[
+        baseClasses,
+        props.variant === "success" ? successClasses : defaultClasses,
+        props.class,
+      ]}
     >
       {props.children}
     </button>

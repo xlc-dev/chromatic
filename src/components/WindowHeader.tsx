@@ -29,12 +29,12 @@ export default function WindowHeader(props: WindowHeaderProps) {
         ></span>
       </div>
       <div
-        class="text-xs text-[#c9d1d9] font-medium flex-1 text-center font-mono"
+        class="text-xs text-ink font-medium flex-1 text-center font-mono"
         style={{ color: props.scheme.foreground }}
       >
         {props.title}
       </div>
-      <div class="w-[34px] flex-shrink-0"></div>
+      <div class="window-header-spacer"></div>
     </div>
   );
 }

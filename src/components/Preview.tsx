@@ -251,14 +251,14 @@ export default function Preview(props: PreviewProps) {
 
   return (
     <div
-      class="chromatic-preview-scroll app-panel h-full min-h-[600px] p-6 relative overflow-hidden max-[640px]:p-4"
+      class="chromatic-preview-scroll app-panel h-full p-6 relative overflow-hidden max-sm:p-4"
       style={{
         "--preview-scrollbar-track": props.scheme.black,
         "--preview-scrollbar-thumb": props.scheme.brightBlack,
       }}
     >
-      <div class="absolute inset-0 rounded-lg p-px bg-gradient-to-br from-[#58a6ff33] via-[#bc8cff33] via-[#f8514933] to-[#3fb95033] pointer-events-none opacity-0 transition-opacity duration-300 hover:opacity-100 [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [-webkit-mask-composite:xor] [mask-composite:exclude]"></div>
-      <div class="flex justify-between items-start mb-6 gap-6 max-[1200px]:flex-col max-[1200px]:items-start max-[1200px]:gap-4">
+      <div class="absolute inset-0 rounded-lg p-px bg-gradient-to-br from-accent/20 via-violet/20 via-danger/20 to-success/20 pointer-events-none opacity-0 transition-opacity duration-300 hover:opacity-100 [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [-webkit-mask-composite:xor] [mask-composite:exclude]"></div>
+      <div class="flex justify-between items-start mb-6 gap-6 max-compact:flex-col max-compact:items-start max-compact:gap-4">
         <div>
           <h2 class="section-heading mb-3">Colorscheme Preview</h2>
           <p class="panel-copy max-w-md">
@@ -268,15 +268,13 @@ export default function Preview(props: PreviewProps) {
           </p>
         </div>
         <div
-          class="flex items-center gap-2 flex-shrink-0 relative max-[1200px]:w-full"
+          class="flex items-center gap-2 flex-shrink-0 relative max-compact:w-full"
           ref={dropdownRef}
         >
-          <label class="text-[#8b949e] text-xs font-medium uppercase tracking-wide">
-            Language:
-          </label>
+          <label class="text-muted text-xs font-medium uppercase tracking-wide">Language:</label>
           <div class="relative">
             <button
-              class="control px-3 font-mono flex items-center gap-2 min-w-[140px] justify-between cursor-pointer transition-all duration-200"
+              class="control language-select px-3 font-mono flex items-center gap-2 justify-between cursor-pointer transition-all duration-200"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsDropdownOpen(!isDropdownOpen());
@@ -297,7 +295,7 @@ export default function Preview(props: PreviewProps) {
             </button>
             <Show when={isDropdownOpen()}>
               <div
-                class="absolute top-[calc(100%+4px)] right-0 min-w-[140px] rounded shadow-[0_4px_12px_rgba(0,0,0,0.3)] z-[100] overflow-hidden animate-dropdown-fade-in max-[1200px]:w-full"
+                class="absolute top-full mt-1 right-0 language-select rounded shadow-dropdown z-[100] overflow-hidden animate-dropdown-fade-in max-compact:w-full"
                 style={{
                   background: props.scheme.background,
                   border: `1px solid ${props.scheme.brightBlack}`,
@@ -338,12 +336,10 @@ export default function Preview(props: PreviewProps) {
         </div>
       </div>
 
-      <div class="relative w-full min-h-[600px] mt-6 max-[1024px]:min-h-[500px] max-[768px]:min-h-[450px] max-[640px]:min-h-[400px] max-[640px]:mt-4">
+      <div class="preview-stage">
         <div
-          class={`preview-window absolute w-[76%] h-[68%] top-[4%] left-[4%] max-[1024px]:w-[85%] max-[1024px]:h-[55%] max-[1024px]:top-[5%] max-[1024px]:left-[5%] max-[768px]:w-[90%] max-[768px]:h-[50%] max-[768px]:top-[5%] max-[768px]:left-[5%] max-[640px]:w-[95%] max-[640px]:h-[45%] ${
-            activeWindow() === "editor"
-              ? "z-[2] shadow-[0_12px_32px_rgba(0,0,0,0.6)]"
-              : "z-[1] opacity-95"
+          class={`preview-window preview-window-editor ${
+            activeWindow() === "editor" ? "z-[2] shadow-window-active" : "z-[1] opacity-95"
           }`}
           style={{
             background: props.scheme.background,
@@ -389,10 +385,8 @@ export default function Preview(props: PreviewProps) {
         </div>
 
         <div
-          class={`preview-window absolute w-[76%] h-[68%] top-[28%] right-[4%] max-[1024px]:w-[85%] max-[1024px]:h-[55%] max-[1024px]:top-[45%] max-[1024px]:right-[5%] max-[768px]:w-[90%] max-[768px]:h-[50%] max-[768px]:top-[50%] max-[768px]:right-[5%] max-[640px]:w-[95%] max-[640px]:h-[45%] max-[640px]:top-[50%] ${
-            activeWindow() === "terminal"
-              ? "z-[2] shadow-[0_12px_32px_rgba(0,0,0,0.6)]"
-              : "z-[1] opacity-95"
+          class={`preview-window preview-window-terminal ${
+            activeWindow() === "terminal" ? "z-[2] shadow-window-active" : "z-[1] opacity-95"
           }`}
           style={{
             background: props.scheme.background,
