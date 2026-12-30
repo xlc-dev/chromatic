@@ -2,27 +2,231 @@
 
 @layer components {
   .app-panel {
-    @apply bg-[#161b22] rounded-lg border border-[#30363d] shadow-[0_1px_3px_rgba(0,0,0,0.3)];
+    @apply bg-panel rounded-lg border border-line shadow-panel;
+    min-height: 37.5rem;
   }
 
   .section-heading {
-    @apply m-0 text-sm font-semibold uppercase tracking-[0.16em] text-[#c9d1d9];
+    @apply m-0 text-sm font-semibold uppercase tracking-[0.16em] text-ink;
   }
 
   .panel-copy {
-    @apply m-0 text-xs leading-relaxed text-[#8b949e];
+    @apply m-0 text-xs leading-relaxed text-muted;
   }
 
   .control {
-    @apply min-h-10 rounded border border-[#30363d] text-sm;
+    @apply min-h-10 rounded border border-line text-sm;
+  }
+
+  .control-shine {
+    @apply relative overflow-hidden transition-all duration-300 ease-smooth before:content-[''] before:absolute before:top-0 before:-left-full before:h-full before:w-full before:bg-gradient-to-r before:from-transparent before:via-sheen before:to-transparent before:transition-[left] before:duration-500 hover:before:left-full;
+  }
+
+  .icon-button {
+    @apply bg-transparent border-0 text-muted text-2xl leading-none cursor-pointer w-8 h-8 flex items-center justify-center rounded transition-all duration-200 hover:bg-surface hover:text-ink;
+  }
+
+  .number-stepper {
+    @apply bg-transparent border-0 text-muted text-3xs leading-none px-1 py-1 cursor-pointer transition-all duration-200 flex items-center justify-center flex-1 select-none hover:bg-surface hover:text-ink active:bg-line;
+  }
+
+  .tab-button {
+    @apply bg-transparent border-0 py-2 px-4 text-sm font-medium cursor-pointer transition-colors duration-300 ease-smooth rounded relative z-[1] whitespace-nowrap flex items-center justify-center leading-none min-h-11 touch-manipulation;
+  }
+
+  .tab-indicator {
+    @apply absolute top-1 bottom-1 rounded transition-all duration-400 ease-smooth z-0 pointer-events-none bg-gradient-to-br from-accent-soft to-accent-faint border border-accent-line shadow-indicator;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
+  }
+
+  .text-shadow-label {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
   }
 
   .preview-window {
-    @apply border-2 rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.5)] cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] flex flex-col overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)];
+    @apply border-2 rounded-lg shadow-window cursor-pointer transition-all duration-300 ease-smooth flex flex-col overflow-hidden hover:-translate-y-0.5 hover:shadow-window-active;
+  }
+
+  .preview-stage {
+    position: relative;
+    width: 100%;
+    min-height: 37.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .preview-window-editor,
+  .preview-window-terminal {
+    position: absolute;
+    width: 76%;
+    height: 68%;
+  }
+
+  .preview-window-editor {
+    top: 4%;
+    left: 4%;
+  }
+
+  .preview-window-terminal {
+    top: 28%;
+    right: 4%;
+  }
+
+  .picker-popup {
+    width: 18.75rem;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .picker-spectrum {
+    width: 15.625rem;
+    height: 12.5rem;
+  }
+
+  .picker-hue {
+    width: 15.625rem;
+  }
+
+  .picker-preview {
+    height: 3.125rem;
+  }
+
+  .language-select {
+    min-width: 8.75rem;
+  }
+
+  .window-header-spacer {
+    width: 2.125rem;
+    flex-shrink: 0;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15.625rem, 1fr));
+    gap: 1rem;
+  }
+
+  @media (width < 64rem) {
+    .preview-stage {
+      min-height: 31.25rem;
+    }
+
+    .preview-window-editor,
+    .preview-window-terminal {
+      width: 85%;
+      height: 55%;
+    }
+
+    .preview-window-editor {
+      top: 5%;
+      left: 5%;
+    }
+
+    .preview-window-terminal {
+      top: 45%;
+      right: 5%;
+    }
+
+    .preset-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (width < 48rem) {
+    .preview-stage {
+      min-height: 28.125rem;
+    }
+
+    .preview-window-editor,
+    .preview-window-terminal {
+      width: 90%;
+      height: 50%;
+    }
+
+    .preview-window-editor {
+      top: 5%;
+      left: 5%;
+    }
+
+    .preview-window-terminal {
+      top: 50%;
+      right: 5%;
+    }
+
+    .preset-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (width < 40rem) {
+    .preview-stage {
+      min-height: 25rem;
+      margin-top: 1rem;
+    }
+
+    .preview-window-editor,
+    .preview-window-terminal {
+      width: 95%;
+      height: 45%;
+    }
+
+    .picker-popup {
+      width: calc(100vw - 1rem);
+      max-width: 18.75rem;
+    }
+
+    .picker-spectrum,
+    .picker-hue {
+      width: 100%;
+      max-width: 15.625rem;
+    }
   }
 }
 
 @theme {
+  --color-canvas: #0d1117;
+  --color-panel: #161b22;
+  --color-surface: #21262d;
+  --color-line: #30363d;
+  --color-line-strong: #484f58;
+  --color-ink: #c9d1d9;
+  --color-muted: #8b949e;
+  --color-accent: #58a6ff;
+  --color-accent-bright: #79c0ff;
+  --color-violet: #bc8cff;
+  --color-danger: #f85149;
+  --color-success: #3fb950;
+  --color-sheen: rgba(200, 209, 217, 0.1);
+  --color-accent-soft: rgba(88, 166, 255, 0.2);
+  --color-accent-faint: rgba(88, 166, 255, 0.1);
+  --color-accent-line: rgba(88, 166, 255, 0.4);
+
+  --breakpoint-wide: 87.5rem;
+  --breakpoint-compact: 75rem;
+
+  --container-page: 100rem;
+  --container-modal: 56.25rem;
+
+  --text-3xs: 0.65rem;
+  --text-2xs: 0.7rem;
+
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-window: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-window-active: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --shadow-popover: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-card-accent: 0 4px 12px rgba(88, 166, 255, 0.2);
+  --shadow-danger: 0 4px 12px rgba(248, 81, 73, 0.2);
+  --shadow-glow: 0 0 15px rgba(88, 166, 255, 0.2);
+  --shadow-glow-strong: 0 0 20px rgba(88, 166, 255, 0.4), 0 4px 12px rgba(88, 166, 255, 0.2);
+  --shadow-tab: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-indicator: 0 0 20px rgba(88, 166, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-ring-dark: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  --shadow-ring-light: 0 0 0 1px rgba(255, 255, 255, 0.5);
+
   @keyframes chromatic-shift {
     0%,
     100% {
@@ -96,28 +300,28 @@
 
 :where(*):not(html):not(body) {
   scrollbar-width: thin;
-  scrollbar-color: #30363d #0d1117;
+  scrollbar-color: var(--color-line) var(--color-canvas);
 }
 
 :where(*):not(html):not(body)::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
 }
 
 :where(*):not(html):not(body)::-webkit-scrollbar-track {
-  background: #0d1117;
-  border-left: 1px solid #30363d;
+  background: var(--color-canvas);
+  border-left: 1px solid var(--color-line);
 }
 
 :where(*):not(html):not(body)::-webkit-scrollbar-thumb {
-  background: #30363d;
-  border-radius: 5px;
-  border: 2px solid #0d1117;
-  min-height: 40px;
+  background: var(--color-line);
+  border-radius: 0.3125rem;
+  border: 2px solid var(--color-canvas);
+  min-height: 2.5rem;
 }
 
 :where(*):not(html):not(body)::-webkit-scrollbar-thumb:hover {
-  background: #484f58;
+  background: var(--color-line-strong);
 }
 
 .chromatic-preview-scroll :where(*):not(html):not(body) {
@@ -131,9 +335,9 @@
 
 .chromatic-preview-scroll :where(*):not(html):not(body)::-webkit-scrollbar-thumb {
   background: var(--preview-scrollbar-thumb);
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   border: 2px solid var(--preview-scrollbar-track);
-  min-height: 40px;
+  min-height: 2.5rem;
 }
 
 .chromatic-preview-scroll :where(*):not(html):not(body)::-webkit-scrollbar-thumb:hover {
