@@ -200,7 +200,7 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main class="flex-1 grid grid-cols-2 items-stretch gap-8 p-8 max-w-[1600px] mx-auto w-full box-border max-[1400px]:p-6 max-[1400px]:gap-6 max-[1200px]:p-5 max-[1200px]:gap-5 max-[1024px]:grid-cols-1 max-[1024px]:p-6 max-[1024px]:gap-6 max-[768px]:p-4 max-[768px]:gap-4 max-[640px]:p-3 max-[640px]:gap-3">
+      <main class="grid grid-cols-2 items-stretch gap-8 p-8 max-w-[1600px] mx-auto w-full box-border max-[1400px]:p-6 max-[1400px]:gap-6 max-[1200px]:p-5 max-[1200px]:gap-5 max-[1024px]:grid-cols-1 max-[1024px]:p-6 max-[1024px]:gap-6 max-[768px]:p-4 max-[768px]:gap-4 max-[640px]:p-3 max-[640px]:gap-3">
         <div class="min-h-0">
           <div class="app-panel h-full min-h-[600px] flex flex-col overflow-y-auto relative">
             {activeTab() === "preview" ? (
