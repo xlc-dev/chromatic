@@ -29,7 +29,8 @@ export default function WindowHeader(props: WindowHeaderProps) {
         ></span>
       </div>
       <div
-        class="text-xs text-ink font-medium flex-1 text-center font-mono"
+        class="text-xs text-ink font-medium flex-1 min-w-0 text-center font-mono truncate"
+        title={props.title}
         style={{ color: props.scheme.foreground }}
       >
         {props.title}

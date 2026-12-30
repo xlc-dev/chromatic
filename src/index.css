@@ -171,15 +171,14 @@
       height: 45%;
     }
 
-    .picker-popup {
-      width: calc(100vw - 1rem);
-      max-width: 18.75rem;
-    }
-
     .picker-spectrum,
     .picker-hue {
       width: 100%;
       max-width: 15.625rem;
+    }
+
+    .language-select {
+      min-width: 0;
     }
   }
 }

@@ -16,14 +16,14 @@ export default function ColorSwatch(props: ColorSwatchProps) {
       style={{ "background-color": props.color }}
       onClick={props.onClick}
     >
-      <div class="bg-gradient-to-t from-black/90 to-transparent p-1 text-white flex flex-col gap-0.5 w-full">
-        <div class="flex items-center gap-1">
+      <div class="bg-gradient-to-t from-black/90 to-transparent p-1 text-white flex flex-col gap-0.5 w-full min-w-0">
+        <div class="flex items-center gap-1 min-w-0">
           {props.colorNumber !== undefined && (
-            <span class="text-3xs font-bold bg-white/25 px-1 py-0.5 rounded font-mono leading-tight">
+            <span class="text-3xs font-bold bg-white/25 px-1 py-0.5 rounded font-mono leading-tight flex-shrink-0">
               {props.colorNumber}
             </span>
           )}
-          <span class="text-2xs font-semibold uppercase tracking-wide text-shadow-label leading-tight">
+          <span class="text-2xs font-semibold uppercase tracking-wide text-shadow-label leading-tight break-words">
             {props.label}
           </span>
         </div>

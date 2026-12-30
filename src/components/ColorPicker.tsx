@@ -326,15 +326,15 @@ export default function ColorPicker(props: ColorPickerProps) {
                 }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div class="flex items-center justify-between py-4 px-5 border-b border-line">
+                <div class="flex items-center justify-between py-4 px-5 max-sm:py-3 max-sm:px-4 border-b border-line">
                   <span class="section-heading">Pick Color</span>
                   <button class="icon-button p-1 font-light" onClick={closePicker}>
                     ×
                   </button>
                 </div>
-                <div class="p-5 flex flex-col gap-5">
+                <div class="p-5 max-sm:p-4 flex flex-col gap-5">
                   <div class="flex gap-2 max-sm:flex-col">
-                    <div class="flex flex-col gap-2">
+                    <div class="flex flex-col gap-2 w-full">
                       {(() => {
                         const current = hsv();
                         return (
@@ -472,7 +472,7 @@ export default function ColorPicker(props: ColorPickerProps) {
                             <label class="text-muted text-xs font-medium uppercase tracking-wide min-w-10">
                               Hex:
                             </label>
-                            <div class="relative flex-1 flex items-center">
+                            <div class="relative flex-1 flex items-center min-w-0">
                               <span class="absolute left-2 text-muted font-mono text-sm pointer-events-none select-none z-10">
                                 #
                               </span>
@@ -499,11 +499,11 @@ export default function ColorPicker(props: ColorPickerProps) {
                                     props.onColorChange(state().key, fullHex);
                                   }
                                 }}
-                                class="control flex-1 bg-canvas px-2 pl-6 text-ink font-mono transition-[border-color] duration-200 focus:outline-none focus:border-accent"
+                                class="control flex-1 w-0 min-w-0 bg-canvas px-2 pl-6 text-ink font-mono transition-[border-color] duration-200 focus:outline-none focus:border-accent"
                               />
                             </div>
                           </div>
-                          <div class="flex gap-2">
+                          <div class="flex flex-col sm:flex-row gap-2">
                             <RgbInput label="R" channel="r" value={rgb.r} />
                             <RgbInput label="G" channel="g" value={rgb.g} />
                             <RgbInput label="B" channel="b" value={rgb.b} />

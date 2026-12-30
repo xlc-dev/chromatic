@@ -31,10 +31,7 @@ export default function Document(props: { children?: JSX.Element }) {
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta
-          property="og:image:alt"
-          content="Chromatic logo with a palette of 16 terminal colors"
-        />
+        <meta property="og:image:alt" content="Chromatic logo and title" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Chromatic - Colorscheme Generator" />
@@ -43,10 +40,7 @@ export default function Document(props: { children?: JSX.Element }) {
           content="Web-based colorscheme generator for your terminal, editor, window manager, and desktop. Pick colors by hand or extract them from an image."
         />
         <meta name="twitter:image" content={bannerUrl} />
-        <meta
-          name="twitter:image:alt"
-          content="Chromatic logo with a palette of 16 terminal colors"
-        />
+        <meta name="twitter:image:alt" content="Chromatic logo and title" />
 
         <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
         <link rel="icon" type="image/x-icon" href={asset("favicon.ico")} />
