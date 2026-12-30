@@ -19,15 +19,15 @@ export default function ColorSwatch(props: ColorSwatchProps) {
       <div class="bg-gradient-to-t from-black/90 to-transparent p-1 text-white flex flex-col gap-0.5 w-full">
         <div class="flex items-center gap-1">
           {props.colorNumber !== undefined && (
-            <span class="text-[0.65rem] font-bold bg-white/25 px-1 py-0.5 rounded font-mono [text-shadow:none] leading-tight">
+            <span class="text-3xs font-bold bg-white/25 px-1 py-0.5 rounded font-mono leading-tight">
               {props.colorNumber}
             </span>
           )}
-          <span class="text-[0.7rem] font-semibold uppercase tracking-wide [text-shadow:0_1px_2px_rgba(0,0,0,0.6)] leading-tight">
+          <span class="text-2xs font-semibold uppercase tracking-wide text-shadow-label leading-tight">
             {props.label}
           </span>
         </div>
-        <span class="text-[0.7rem] font-mono opacity-95 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)] leading-tight">
+        <span class="text-2xs font-mono opacity-95 text-shadow-label leading-tight">
           {props.color}
         </span>
       </div>

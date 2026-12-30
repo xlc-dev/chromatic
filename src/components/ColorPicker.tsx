@@ -222,10 +222,10 @@ export default function ColorPicker(props: ColorPickerProps) {
 
   return (
     <>
-      <div class="p-6 relative flex flex-col gap-6 flex-1 min-h-0 max-[768px]:p-5 max-[640px]:p-4 max-[640px]:gap-4">
+      <div class="p-6 relative flex flex-col gap-6 flex-1 min-h-0 max-md:p-5 max-sm:p-4 max-sm:gap-4">
         <div class="flex flex-col gap-3">
           <h3 class="section-heading">Terminal Colors</h3>
-          <div class="grid grid-cols-8 gap-2 max-[1400px]:grid-cols-4 max-[1024px]:grid-cols-4 max-[768px]:grid-cols-2 max-[640px]:grid-cols-2">
+          <div class="grid grid-cols-8 gap-2 max-wide:grid-cols-4 max-lg:grid-cols-4 max-md:grid-cols-2 max-sm:grid-cols-2">
             <For each={colorNames}>
               {(color) => (
                 <div data-color-key={color.key}>
@@ -243,7 +243,7 @@ export default function ColorPicker(props: ColorPickerProps) {
 
         <div class="flex flex-col gap-3">
           <h3 class="section-heading">Base Colors</h3>
-          <div class="grid grid-cols-2 gap-2 max-[1024px]:grid-cols-1">
+          <div class="grid grid-cols-2 gap-2 max-lg:grid-cols-1">
             <div data-color-key="background">
               <ColorSwatch
                 color={props.scheme.background}
@@ -265,7 +265,7 @@ export default function ColorPicker(props: ColorPickerProps) {
 
         <div class="flex flex-col gap-3">
           <h3 class="section-heading">Window Borders</h3>
-          <div class="grid grid-cols-3 gap-2 max-[768px]:grid-cols-2 max-[640px]:grid-cols-2">
+          <div class="grid grid-cols-3 gap-2 max-md:grid-cols-2 max-sm:grid-cols-2">
             <div data-color-key="activeBorder">
               <ColorSwatch
                 color={props.scheme.activeBorder}
@@ -317,7 +317,7 @@ export default function ColorPicker(props: ColorPickerProps) {
             <div class="fixed inset-0 bg-black/50 z-[1000]" onClick={handleBackdropClick}>
               <div
                 ref={handlePopupRef}
-                class="fixed bg-[#161b22] border border-[#30363d] rounded-lg shadow-[0_8px_32px_rgba(0,0,0,0.5)] z-[1001] w-[300px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-2rem)] overflow-y-auto box-border max-[640px]:w-[calc(100vw-1rem)] max-[640px]:max-w-[300px] transition-opacity duration-150"
+                class="fixed bg-panel border border-line rounded-lg shadow-popover z-[1001] picker-popup max-h-[calc(100vh-2rem)] overflow-y-auto box-border transition-opacity duration-150"
                 style={{
                   left: `${state().x}px`,
                   top: `${state().y}px`,
@@ -326,17 +326,14 @@ export default function ColorPicker(props: ColorPickerProps) {
                 }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div class="flex items-center justify-between py-4 px-5 border-b border-[#30363d]">
+                <div class="flex items-center justify-between py-4 px-5 border-b border-line">
                   <span class="section-heading">Pick Color</span>
-                  <button
-                    class="bg-transparent border-0 text-[#8b949e] text-2xl leading-none cursor-pointer p-1 w-8 h-8 flex items-center justify-center rounded transition-all duration-200 font-light hover:bg-[#21262d] hover:text-[#c9d1d9]"
-                    onClick={closePicker}
-                  >
+                  <button class="icon-button p-1 font-light" onClick={closePicker}>
                     ×
                   </button>
                 </div>
                 <div class="p-5 flex flex-col gap-5">
-                  <div class="flex gap-2 max-[640px]:flex-col">
+                  <div class="flex gap-2 max-sm:flex-col">
                     <div class="flex flex-col gap-2">
                       {(() => {
                         const current = hsv();
@@ -344,7 +341,7 @@ export default function ColorPicker(props: ColorPickerProps) {
                           <>
                             <div
                               ref={spectrumRef}
-                              class="color-spectrum w-[250px] h-[200px] rounded-md border border-[#30363d] cursor-crosshair relative overflow-hidden max-[640px]:w-full max-[640px]:max-w-[250px]"
+                              class="picker-spectrum rounded-md border border-line cursor-crosshair relative overflow-hidden"
                               style={{ background: getSpectrumGradient() }}
                               onClick={handleSpectrumClick}
                               onMouseDown={(e) => {
@@ -353,7 +350,7 @@ export default function ColorPicker(props: ColorPickerProps) {
                               }}
                             >
                               <div
-                                class="absolute w-3 h-3 border-2 border-white rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none [box-shadow:0_0_0_1px_rgba(0,0,0,0.5)]"
+                                class="absolute w-3 h-3 border-2 border-white rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none shadow-ring-dark"
                                 style={{
                                   left: `${current.s}%`,
                                   top: `${100 - current.v}%`,
@@ -362,7 +359,7 @@ export default function ColorPicker(props: ColorPickerProps) {
                             </div>
                             <div
                               ref={hueRef}
-                              class="color-hue w-[250px] h-5 rounded-md border border-[#30363d] cursor-pointer relative overflow-hidden max-[640px]:w-full max-[640px]:max-w-[250px]"
+                              class="picker-hue h-5 rounded-md border border-line cursor-pointer relative overflow-hidden"
                               style={{ background: getHueGradient() }}
                               onClick={handleHueClick}
                               onMouseDown={(e) => {
@@ -371,7 +368,7 @@ export default function ColorPicker(props: ColorPickerProps) {
                               }}
                             >
                               <div
-                                class="absolute top-0 bottom-0 w-1 bg-white border-2 border-black/50 -translate-x-1/2 pointer-events-none [box-shadow:0_0_0_1px_rgba(255,255,255,0.5)]"
+                                class="absolute top-0 bottom-0 w-1 bg-white border-2 border-black/50 -translate-x-1/2 pointer-events-none shadow-ring-light"
                                 style={{
                                   left: `${(current.h / 360) * 100}%`,
                                 }}
@@ -419,21 +416,21 @@ export default function ColorPicker(props: ColorPickerProps) {
 
                         return (
                           <div class="flex-1 flex items-center gap-1 min-w-0">
-                            <label class="text-[#8b949e] text-xs font-medium uppercase tracking-wide flex-shrink-0">
+                            <label class="text-muted text-xs font-medium uppercase tracking-wide flex-shrink-0">
                               {inputProps.label}:
                             </label>
-                            <div class="flex-1 flex items-stretch bg-[#0d1117] border border-[#30363d] rounded overflow-hidden min-w-0 focus-within:border-[#58a6ff]">
+                            <div class="flex-1 flex items-stretch bg-canvas border border-line rounded overflow-hidden min-w-0 focus-within:border-accent">
                               <input
                                 type="text"
                                 value={inputProps.value}
                                 onInput={handleInput}
                                 onBlur={handleBlur}
-                                class="flex-1 bg-transparent border-0 px-2 py-2 text-[#c9d1d9] font-mono text-sm transition-[border-color] duration-200 w-0 min-w-0 box-border focus:outline-none"
+                                class="flex-1 bg-transparent border-0 px-2 py-2 text-ink font-mono text-sm transition-[border-color] duration-200 w-0 min-w-0 box-border focus:outline-none"
                               />
-                              <div class="flex flex-col border-l border-[#30363d] flex-shrink-0">
+                              <div class="flex flex-col border-l border-line flex-shrink-0">
                                 <button
                                   type="button"
-                                  class="bg-transparent border-0 text-[#8b949e] text-[0.65rem] leading-none px-1 py-1 cursor-pointer transition-all duration-200 flex items-center justify-center flex-1 select-none hover:bg-[#21262d] hover:text-[#c9d1d9] active:bg-[#30363d]"
+                                  class="number-stepper"
                                   onClick={(e) => {
                                     e.preventDefault();
                                     e.stopPropagation();
@@ -447,7 +444,7 @@ export default function ColorPicker(props: ColorPickerProps) {
                                 </button>
                                 <button
                                   type="button"
-                                  class="bg-transparent border-0 text-[#8b949e] text-[0.65rem] leading-none px-1 py-1 cursor-pointer transition-all duration-200 flex items-center justify-center flex-1 select-none hover:bg-[#21262d] hover:text-[#c9d1d9] active:bg-[#30363d]"
+                                  class="number-stepper"
                                   onClick={(e) => {
                                     e.preventDefault();
                                     e.stopPropagation();
@@ -468,15 +465,15 @@ export default function ColorPicker(props: ColorPickerProps) {
                       return (
                         <>
                           <div
-                            class="w-full h-[50px] rounded-md border border-[#30363d]"
+                            class="w-full picker-preview rounded-md border border-line"
                             style={{ "background-color": hex }}
                           />
                           <div class="flex items-center gap-2">
-                            <label class="text-[#8b949e] text-xs font-medium uppercase tracking-wide min-w-[40px]">
+                            <label class="text-muted text-xs font-medium uppercase tracking-wide min-w-10">
                               Hex:
                             </label>
                             <div class="relative flex-1 flex items-center">
-                              <span class="absolute left-2 text-[#8b949e] font-mono text-sm pointer-events-none select-none z-10">
+                              <span class="absolute left-2 text-muted font-mono text-sm pointer-events-none select-none z-10">
                                 #
                               </span>
                               <input
@@ -502,7 +499,7 @@ export default function ColorPicker(props: ColorPickerProps) {
                                     props.onColorChange(state().key, fullHex);
                                   }
                                 }}
-                                class="control flex-1 bg-[#0d1117] px-2 pl-6 text-[#c9d1d9] font-mono transition-[border-color] duration-200 focus:outline-none focus:border-[#58a6ff]"
+                                class="control flex-1 bg-canvas px-2 pl-6 text-ink font-mono transition-[border-color] duration-200 focus:outline-none focus:border-accent"
                               />
                             </div>
                           </div>

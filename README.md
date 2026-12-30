@@ -1,36 +1,63 @@
 <p align="center">
-  <a href="https://github.com/xlc-dev/chromatic">
-    <img src="/public/favicon.svg" alt="Chromatic Logo" width="100" style="border-radius: 50%;">
+  <a href="https://xlc-dev.github.io/chromatic/">
+    <img src="public/favicon.svg" alt="Chromatic logo" width="96">
   </a>
 </p>
 
 <h1 align="center">Chromatic</h1>
 
-<p align="center" style="font-size: 1.2em; color: #586069;">
-  Finally a normal colorscheme generator for your applications.
+<p align="center">
+  <a href="https://xlc-dev.github.io/chromatic/">Website</a> ·
+  <a href="https://github.com/xlc-dev/chromatic/releases">Releases</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#development">Development</a>
 </p>
 
----
+<p align="center">
+  <a href="https://xlc-dev.github.io/chromatic/">
+    <img src="public/og.png" alt="Chromatic: colorscheme generator" width="720">
+  </a>
+</p>
 
-Chromatic is a modern, web-based colorscheme generator. Create, customize, and export colorschemes for your terminal, window manager, and other applications with an intuitive visual interface.
+Chromatic is a web-based colorscheme generator for your terminal, editor, window manager, and desktop. Pick colors by hand or extract them from an image, preview the result live in a simulated terminal and editor, and export a scheme that the Chromatic CLI can apply to your applications.
 
 ## Features
 
-- **Visual Color Picker:** Interactive color picker with spectrum, hue, and brightness controls for precise color selection.
+- **Visual color picker**: spectrum, hue, and brightness controls for precise color selection.
+- **Image color extraction**: upload a wallpaper or screenshot and build a colorscheme with k-means clustering.
+- **Live preview**: see your colors in a simulated terminal and syntax-highlighted code.
+- **Presets**: start from a curated collection of popular colorschemes.
+- **Import and export**: load an existing scheme from a JSON file or pasted JSON, then export it again.
+- **CLI**: generate schemes on the web and apply them to your configuration from the command line.
 
-- **Image Color Extraction:** Upload an image and automatically extract a colorscheme using k-means clustering. Perfect for creating colorschemes from wallpapers, artwork, or screenshots.
+## CLI
 
-- **Live Preview:** Real-time preview of your colorscheme in a simulated terminal and editor environment.
+The CLI is built from the same repository and reads a colorscheme JSON exported from the website:
 
-- **Import & Export:** Import existing colorschemes from JSON files or paste JSON directly. Export your creations for use with the Chromatic CLI tool.
+```sh
+./dist/chromatic.mjs colorscheme.json --all
+```
 
-- **Preset Library:** Choose from a curated collection of popular colorschemes to get started quickly.
+Run it with `--help` to list the supported applications and their flags.
 
-- **CLI Tool:** Export colorschemes that work directly with the Chromatic CLI for automatic application configuration.
+## Development
+
+Requires Node.js 22 or newer and pnpm.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Useful scripts:
+
+- `pnpm build` builds the website to `dist/client`.
+- `pnpm build:cli` builds the CLI to `dist/chromatic.mjs`.
+- `pnpm check` runs linting, formatting checks, and the type checker.
 
 ## Contributing
 
-Contributions are welcome! Whether it's bug reports, feature requests, documentation improvements, or code contributions, please feel free to open an issue or submit a pull request.
+Contributions are welcome. Bug reports, feature requests, documentation improvements, and code contributions are all appreciated, so feel free to open an issue or submit a pull request.
 
 ## License
 

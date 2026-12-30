@@ -72,7 +72,7 @@ export default function ImportJSON(props: ImportJSONProps) {
   };
 
   return (
-    <div class="p-6 relative border-b border-[#30363d] max-[768px]:p-5 max-[640px]:p-4">
+    <div class="p-6 relative border-b border-line max-md:p-5 max-sm:p-4">
       <h2 class="section-heading mb-3">Import Colorscheme</h2>
       <p class="panel-copy mb-6">
         Import a colorscheme from a JSON file or paste JSON content to load it into the editor.
@@ -81,7 +81,7 @@ export default function ImportJSON(props: ImportJSONProps) {
       <div class="flex gap-4 mb-6">
         <label
           for="file-upload"
-          class="control flex flex-1 items-center justify-center bg-[#21262d] px-4 text-[#c9d1d9] cursor-pointer font-medium transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] relative overflow-hidden text-center m-0 before:content-[''] before:absolute before:top-0 before:left-[-100%] before:w-full before:h-full before:bg-gradient-to-r before:from-transparent before:via-[rgba(200,209,217,0.1)] before:to-transparent before:transition-[left] before:duration-500 hover:before:left-full hover:bg-[#30363d] hover:text-[#58a6ff] hover:border-[#58a6ff] hover:shadow-[0_0_15px_rgba(88,166,255,0.2)] hover:-translate-y-0.5"
+          class="control control-shine flex flex-1 items-center justify-center bg-surface px-4 text-ink cursor-pointer font-medium text-center m-0"
         >
           Upload JSON File
           <input
@@ -89,22 +89,22 @@ export default function ImportJSON(props: ImportJSONProps) {
             type="file"
             accept=".json,application/json"
             onChange={handleFileUpload}
-            style="display: none;"
+            class="hidden"
           />
         </label>
       </div>
 
-      <div class="flex items-center text-center my-6 text-[#8b949e] text-xs before:content-[''] before:flex-1 before:border-b before:border-[#30363d] after:content-[''] after:flex-1 after:border-b after:border-[#30363d]">
+      <div class="flex items-center text-center my-6 text-muted text-xs before:content-[''] before:flex-1 before:border-b before:border-line after:content-[''] after:flex-1 after:border-b after:border-line">
         <span class="px-4">or</span>
       </div>
 
       <div class="flex flex-col gap-4">
-        <label for="json-paste" class="text-[#c9d1d9] text-xs font-medium uppercase tracking-wide">
+        <label for="json-paste" class="text-ink text-xs font-medium uppercase tracking-wide">
           Paste JSON:
         </label>
         <textarea
           id="json-paste"
-          class="bg-[#0d1117] border border-[#30363d] rounded px-3 py-3 text-[#c9d1d9] font-mono text-sm resize-y min-h-[120px] transition-[border-color] duration-200 focus:outline-none focus:border-[#58a6ff] placeholder:text-[#484f58]"
+          class="bg-canvas border border-line rounded px-3 py-3 text-ink font-mono text-sm resize-y min-h-30 transition-[border-color] duration-200 focus:outline-none focus:border-accent placeholder:text-line-strong"
           placeholder='{"black": "#000000", "red": "#cd3131", ...}'
           value={jsonText()}
           onInput={(e) => handleTextChange(e.currentTarget.value)}
@@ -115,7 +115,7 @@ export default function ImportJSON(props: ImportJSONProps) {
       </div>
 
       {error() && (
-        <div class="bg-[#21262d] border border-[#f85149] rounded px-4 py-3 text-[#f85149] text-xs mt-4">
+        <div class="bg-surface border border-danger rounded px-4 py-3 text-danger text-xs mt-4">
           {error()}
         </div>
       )}

@@ -39,13 +39,13 @@ export default function ExportJSON(props: ExportJSONProps) {
   };
 
   return (
-    <div class="p-6 relative max-[768px]:p-5 max-[640px]:p-4">
+    <div class="p-6 relative max-md:p-5 max-sm:p-4">
       <h2 class="section-heading mb-3">Export Colorscheme</h2>
       <p class="panel-copy mb-6">
         Export your colorscheme as JSON, then use it with the Chromatic CLI tool to configure your
         applications automatically.
       </p>
-      <div class="flex gap-4 mb-6 max-[640px]:flex-col">
+      <div class="flex gap-4 mb-6 max-sm:flex-col">
         <Button onClick={handleExport} class="flex-1">
           Download JSON
         </Button>
@@ -62,16 +62,14 @@ export default function ExportJSON(props: ExportJSONProps) {
             href="https://github.com/xlc-dev/chromatic/releases"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-[#58a6ff] no-underline transition-colors duration-200 hover:text-[#79c0ff] hover:underline"
+            class="text-accent no-underline transition-colors duration-200 hover:text-accent-bright hover:underline"
           >
             GitHub releases page
           </a>
           .
         </p>
-        <div class="bg-[#0d1117] border border-[#30363d] rounded px-5 py-5 flex items-center justify-between gap-4">
-          <code class="text-[#58a6ff] font-mono text-sm flex-1">
-            chromatic colorscheme.json --all
-          </code>
+        <div class="bg-canvas border border-line rounded px-5 py-5 flex items-center justify-between gap-4">
+          <code class="text-accent font-mono text-sm flex-1">chromatic colorscheme.json --all</code>
           <Button
             onClick={handleCopyCommand}
             variant={copiedCommand() ? "success" : "default"}
