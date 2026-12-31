@@ -5,14 +5,14 @@ import { updateConfigFile, hexToRiverFormat, type ConfigUpdate } from "../utils"
 
 export function configureMango(scheme: ColorScheme, configPath?: string): void {
   const colorMap: Record<string, ColorSchemeKey> = {
-    rootcolor: "background",
-    bordercolor: "inactiveBorder",
-    focuscolor: "activeBorder",
-    maximizescreencolor: "yellow",
-    urgentcolor: "urgentBorder",
-    scratchpadcolor: "magenta",
-    globalcolor: "green",
-    overlaycolor: "blue",
+    root_color: "background",
+    border_color: "inactiveBorder",
+    focus_color: "activeBorder",
+    maximized_screen_color: "yellow",
+    urgent_color: "urgentBorder",
+    scratchpad_color: "magenta",
+    global_color: "green",
+    overlay_color: "blue",
   };
 
   const updates: ConfigUpdate[] = Object.entries(colorMap).map(([name, key]) => ({
